@@ -1,4 +1,5 @@
 library(dada2)
+library(ShortRead)
 
 path <- setwd("C:\\Users\\Owner\\OneDrive\\Documents\\GW Lab\\PAN\\sequences")
 list.files(path)
@@ -54,3 +55,23 @@ list(mergers)
 
 #check merge df from first sample 
 head(mergers[[1]])
+
+#downloading merged reads as fasta files
+
+#prep sequences
+for (sample_name in names(mergers)) {
+  seqs <- mergers[[sample_name]]$sequence
+  
+  if (length(seqs) == 0) next # ignore rows with 0 merges 
+  
+  new_name <- sub("_[^_]+$", "_merged", sample_name) #rename merged reads
+  
+  dna_seq <- DNAStringSet(seqs[1])
+  names(dna_seq) <- new_name
+  
+  #turn into fasta  
+  file_path <- file.path("C:\\Users\\Owner\\OneDrive\\Documents\\GW Lab\\PAN\\sequences\\c_merged",
+                         paste0(new_name, ".fasta"))
+  writeFasta(dna_seq, file = file_path)}
+
+ 
