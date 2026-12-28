@@ -62,5 +62,3 @@ samples_extracted$Species <- ifelse(
 extracted_counts <- samples_extracted %>% count(Species)
 #species counts markdown (for obsidian)
 kable(extracted_counts, format = "markdown")
-
-#YAY THEY MATCH FOR CNATs! distinct function worked how I wanted it to!!! 
